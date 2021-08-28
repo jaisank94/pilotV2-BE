@@ -1,0 +1,16 @@
+const jwtValues = {
+    saltRounds: 10,
+    jwtSecretKey: '***REMOVED***',
+};
+
+const sendgridKey = '***REMOVED***';
+
+const group = ['-', 'patient', 'pharmacy tech', 'pharmacist', 'physician', 'clinic', 'super admin', 'practitioner'];
+
+const awsKeys = {
+    id: '***REMOVED***',
+    secret_key: '***REMOVED***',
+    bucket_name: 'pilot-data'
+};
+
+module.exports = { jwtValues, sendgridKey, group, awsKeys };

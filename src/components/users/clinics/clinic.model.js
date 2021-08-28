@@ -1,0 +1,32 @@
+const { Schema, model } = require('mongoose');
+
+const clinicSchema = new Schema({
+    name: { type: String, lowercase: true, required: true },
+    logo: {
+        name: { type: String },
+        url: { type: String }
+    },
+    group: { type: Number, default: 5 },
+    reset_passwordToken: { type: String },
+    reset_passwordExpiry: { type: Date },
+    patients: [{
+        type: Schema.Types.ObjectId,
+        ref: 'Patient'
+    }],
+    pharmatech: [{
+        type: Schema.Types.ObjectId,
+        ref: 'PharmaTech'
+    }],
+    physician: [{
+        type: Schema.Types.ObjectId,
+        ref: 'Physician'
+    }],
+    pharmacist: [{
+        type: Schema.Types.ObjectId,
+        ref: 'Pharmacist'
+    }],
+}, { timestamps: true });
+
+const Clinic = model('Clinic', clinicSchema);
+
+module.exports = Clinic;

@@ -1,0 +1,77 @@
+[
+    {
+        "name": "Appendectomy"
+    },
+    {
+        "name": "Breast biopsy"
+    },
+    {
+        "name": "Carotid"
+    },
+    {
+        "name": "Endarterectomy"
+    },
+    {
+        "name": "Cataract surgery"
+    },
+    {
+        "name": "Cesarean section"
+    },
+    {
+        "name": "Cholecystectomy"
+    },
+    {
+        "name": "Coronary artery bypass"
+    },
+    {
+        "name": "Debridement of wound"
+    },
+    {
+        "name": "Burn"
+    },
+    {
+        "name": "Infection"
+    },
+    {
+        "name": "Dilation and curettage (D&C)"
+    },
+    {
+        "name": "Free skin graft"
+    },
+    {
+        "name": "Hemorrhoidectomy"
+    },
+    {
+        "name": "Hysterectomy"
+    },
+    {
+        "name": "Hysteroscopy"
+    },
+    {
+        "name": "Inguinal hernia repair"
+    },
+    {
+        "name": "Low back pain surgery"
+    },
+    {
+        "name": "Mastectomy"
+    },
+    {
+        "name": "Partial (segmental) mastectomy"
+    },
+    {
+        "name": "Total (or simple) mastectomy"
+    },
+    {
+        "name": "Modified radical mastectomy"
+    },
+    {
+        "name": "Partial colectomy"
+    },
+    {
+        "name": "Prostatectomy"
+    },
+    {
+        "name": "Tonsillectomy"
+    }
+]

@@ -1,0 +1,64 @@
+const { handleSuccess, handleError, handleDuplicateError } = require("../../../utils/reponses");
+const { registerUser } = require("../../auth/auth.controller");
+const User = require("../../auth/auth.model");
+const Pharmacist = require("./pharmacist.model");
+
+addPharmacist = async (data, response) => {
+    try {
+        data.body['group'] = 3;
+        const user = await registerUser(data);
+        data.body['user_id'] = user._id;
+
+        const pharmacist = new Pharmacist(data.body);
+        await pharmacist.save();
+
+        handleSuccess(response, 'Pharmacist Added', 201, pharmacist);
+
+    } catch (error) {
+        error.code == 11000 ? handleDuplicateError(response, error) : handleError(response, error.message, error.status);
+    }
+}
+
+getPharmacistcData = async (data, response) => {
+    try {
+        const pharmacistData = await Pharmacist.findById(data.params.pharmacist_id).populate(data.query.data);
+        handleSuccess(response, 'Pharmacist data', 200, pharmacistData);
+    } catch (error) {
+        handleError(response, error.message, error.status);
+    }
+}
+
+updatePharmacist = async (data, response) => {
+    try {
+        if (!data.body.email) {
+            const updatedPharmacist = await Pharmacist.findByIdAndUpdate(data.params.pharmacist_id, data.body, { new: true });
+            handleSuccess(response, 'Pharmacist updated', 200, updatedPharmacist);
+        }
+        else {
+            throw {
+                status: 400,
+                message: "You can't change your email. Please connect to admin to change it."
+            }
+        }
+    } catch (error) {
+        handleError(response, error.message, error.status);
+    }
+}
+
+deactivatePharmacist = async (data, response) => {
+    try {
+        if (data.query.is_delete) {
+            const pharmacist = await Pharmacist.findByIdAndDelete(data.params.pharmacist_id);
+            await User.findByIdAndDelete(pharmacist.user_id);
+            handleSuccess(response, 'Pharmacist deleted', 204);
+        }
+        else {
+            await Pharmacist.findByIdAndUpdate(data.params.pharmacist_id, { is_active: false });
+            handleSuccess(response, 'Pharmacist deactivated', 200);
+        }
+    } catch (error) {
+        handleError(response, error.message, error.status);
+    }
+}
+
+module.exports = { addPharmacist, getPharmacistcData, updatePharmacist, deactivatePharmacist };

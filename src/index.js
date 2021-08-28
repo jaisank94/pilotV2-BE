@@ -1,0 +1,26 @@
+const express = require('express');
+const cors = require('cors');
+require('./db/mongoose');
+
+const { authRouter } = require('./components/auth');
+const { patientRouter } = require('./components/users/patients');
+const { pharmacistRouter } = require('./components/users/pharmacist');
+const { pharmatechRouter } = require('./components/users/pharmacy techs');
+const { physicianRouter } = require('./components/users/physicians');
+const { clinicRouter } = require('./components/users/clinics');
+
+const app = express();
+const port = process.env.PORT || 3000;
+
+app.use(cors());
+app.use(express.json());
+
+app.use('', authRouter);
+app.use('/patient', patientRouter);
+app.use('/pharmatech', pharmatechRouter);
+app.use('/pharmacist', pharmacistRouter);
+app.use('/phyisican', physicianRouter);
+app.use('/clinic', clinicRouter);
+
+
+app.listen(port, () => console.log(`PilotV2 server is up at port ${port}`))

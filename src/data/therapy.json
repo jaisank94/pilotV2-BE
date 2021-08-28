@@ -1,0 +1,35 @@
+[
+    {
+        "name": "Chemotherapy"
+    },
+    {
+        "name": "Radiation Therapy"
+    },
+    {
+        "name": "Bone marrow transplant"
+    },
+    {
+        "name": "Immunotherapy"
+    },
+    {
+        "name": "Hormone therapy"
+    },
+    {
+        "name": "Targeted drug therapy"
+    },
+    {
+        "name": "Cryoablation"
+    },
+    {
+        "name": "Radiofrequency ablation"
+    },
+    {
+        "name": "Hemodialysis"
+    },
+    {
+        "name": "Graves disease therapy"
+    },
+    {
+        "name": "Radioactive iodine therapy"
+    }
+]
