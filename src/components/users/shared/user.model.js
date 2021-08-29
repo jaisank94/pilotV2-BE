@@ -43,7 +43,19 @@ const commonUserSchema = {
         type: Schema.Types.ObjectId,
         ref: 'Auth'
     },
-    last_login: { type: Date }
+    last_login: { type: Date },
+    last_patient: {
+        patient: {
+            type: Schema.Types.ObjectId,
+            ref: 'Patient',
+            default: null
+        },
+        report: {
+            type: Schema.Types.ObjectId,
+            ref: 'Report',
+            default: null
+        }
+    }
 };
 
 module.exports = { commonUserSchema, fileSchema };

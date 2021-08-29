@@ -5,7 +5,7 @@ const Physician = require("./physician.model");
 
 addPhysician = async (data, response) => {
     try {
-        data.body['group'] = 3;
+        data.body['group'] = 4;
         const user = await registerUser(data);
         data.body['user_id'] = user._id;
 
@@ -16,6 +16,26 @@ addPhysician = async (data, response) => {
 
     } catch (error) {
         error.code == 11000 ? handleDuplicateError(response, error) : handleError(response, error.message, error.status);
+    }
+}
+
+getPhysicianInfo = async (data, response) => {
+    try {
+        const physician = await Physician.findOneAndUpdate({ user_id: data.user_id }, { $set: { 'last_login': Date.now() } }, { new: true })
+            .select('first_name last_name last_login ')
+            .populate({
+                path: 'last_patient.patient',
+                select: 'first_name last_name',
+            })
+            .populate({
+                path: 'last_patient.report',
+                select: 'submitted createdAt time_outputs',
+            });
+
+        handleSuccess(response, 'User data', 200, physician);
+
+    } catch (error) {
+        handleError(response, error.message, error.status);
     }
 }
 

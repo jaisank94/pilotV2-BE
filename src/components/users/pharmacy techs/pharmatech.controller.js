@@ -5,7 +5,7 @@ const Pharmatech = require("./pharmatech.model");
 
 addPharmatech = async (data, response) => {
     try {
-        data.body['group'] = 3;
+        data.body['group'] = 2;
         const user = await registerUser(data);
         data.body['user_id'] = user._id;
 
@@ -16,6 +16,26 @@ addPharmatech = async (data, response) => {
 
     } catch (error) {
         error.code == 11000 ? handleDuplicateError(response, error) : handleError(response, error.message, error.status);
+    }
+}
+
+getPharmaTechInfo = async (data, response) => {
+    try {
+        const pharmatech = await Pharmatech.findOneAndUpdate({ user_id: data.user_id }, { $set: { 'last_login': Date.now() } }, { new: true })
+            .select('first_name last_name last_login ')
+            .populate({
+                path: 'last_patient.patient',
+                select: 'first_name last_name',
+            })
+            .populate({
+                path: 'last_patient.report',
+                select: 'submitted createdAt time_outputs',
+            });
+
+        handleSuccess(response, 'User data', 200, pharmatech);
+
+    } catch (error) {
+        handleError(response, error.message, error.status);
     }
 }
 
@@ -61,4 +81,4 @@ deactivatePharmatech = async (data, response) => {
     }
 }
 
-module.exports = { addPharmatech, getPharmatechcData, updatePharmatech, deactivatePharmatech };
+module.exports = { addPharmatech, getPharmaTechInfo, getPharmatechcData, updatePharmatech, deactivatePharmatech };

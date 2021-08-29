@@ -58,7 +58,7 @@ patientSchema.pre('save', async function (next) {
 
     if (patient.clinic) {
         await Clinic.updateOne(
-            { _id: patient.pharmacist },
+            { _id: patient.clinic },
             { $push: { patients: patient._id } }
         )
     }
@@ -70,13 +70,13 @@ patientSchema.pre('save', async function (next) {
     }
     if (patient.pharmatech) {
         await Pharmatech.updateOne(
-            { _id: patient.pharmacist },
+            { _id: patient.pharmatech },
             { $push: { patients: patient._id } }
         )
     }
     if (patient.physician) {
         await Physician.updateOne(
-            { _id: patient.pharmacist },
+            { _id: patient.physician },
             { $push: { patients: patient._id } }
         )
     }

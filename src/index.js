@@ -19,7 +19,7 @@ app.use('', authRouter);
 app.use('/patient', patientRouter);
 app.use('/pharmatech', pharmatechRouter);
 app.use('/pharmacist', pharmacistRouter);
-app.use('/phyisican', physicianRouter);
+app.use('/physician', physicianRouter);
 app.use('/clinic', clinicRouter);
 
 

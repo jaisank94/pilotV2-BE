@@ -18,7 +18,7 @@ loginUser = async (data, response) => {
                 message: 'Please enter the correct password'
             };
 
-        const token = await user.generateToken()
+        const token = await user.generateToken();
         handleSuccess(response, 'logged in', 200, { user, token });
     } catch (error) {
         handleError(response, error.message, error.status)

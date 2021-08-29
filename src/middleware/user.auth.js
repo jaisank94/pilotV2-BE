@@ -6,8 +6,6 @@ const Auth = require('../components/auth/auth.model');
 
 const userAuth = async (req, res, next) => {
     try {
-        console.log(req.header('Authorization'));
-
         const token = req.header('Authorization').replace('Bearer ', '');
         const decoded = jwt.verify(token, jwtValues.jwtSecretKey);
 
@@ -18,6 +16,8 @@ const userAuth = async (req, res, next) => {
                 status: 404,
                 message: 'No user found'
             }
+
+        req.user_id = user._id;
         next();
     } catch (error) {
         // console.log(error);

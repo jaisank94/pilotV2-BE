@@ -19,10 +19,30 @@ addPharmacist = async (data, response) => {
     }
 }
 
+getPharmacistInfo = async (data, response) => {
+    try {
+        const pharmacist = await Pharmacist.findOneAndUpdate({ user_id: data.user_id }, { $set: { 'last_login': Date.now() } }, { new: true })
+            .select('first_name last_name last_login ')
+            .populate({
+                path: 'last_patient.patient',
+                select: 'first_name last_name',
+            })
+            .populate({
+                path: 'last_patient.report',
+                select: 'submitted createdAt time_outputs',
+            });
+
+        handleSuccess(response, 'User data', 200, pharmacist);
+
+    } catch (error) {
+        handleError(response, error.message, error.status);
+    }
+}
+
 getPharmacistcData = async (data, response) => {
     try {
         const pharmacistData = await Pharmacist.findById(data.params.pharmacist_id).populate(data.query.data);
-        handleSuccess(response, 'Pharmacist data', 200, pharmacistData);
+        handleSuccess(response, 'Pharmacist data', 200, pharmacistData[data.query.data]);
     } catch (error) {
         handleError(response, error.message, error.status);
     }
@@ -61,4 +81,4 @@ deactivatePharmacist = async (data, response) => {
     }
 }
 
-module.exports = { addPharmacist, getPharmacistcData, updatePharmacist, deactivatePharmacist };
+module.exports = { addPharmacist, getPharmacistInfo, getPharmacistcData, updatePharmacist, deactivatePharmacist };

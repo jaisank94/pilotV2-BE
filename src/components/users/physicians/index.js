@@ -1,9 +1,11 @@
 const express = require('express');
 const router = new express.Router();
 
-const { addPhysician, getPhysiciancData, updatePhysician, deactivatePhysician } = require('./physician.controller');
+const userAuth = require('../../../middleware/user.auth');
+const { addPhysician, getPhysicianInfo, getPhysiciancData, updatePhysician, deactivatePhysician } = require('./physician.controller');
 
 router.post('/', (req, res) => addPhysician(req, res));
+router.get('/', userAuth, (req, res) => getPhysicianInfo(req, res));
 router.get('/:physician_id', (req, res) => getPhysiciancData(req, res));
 router.patch('/:physician_id', (req, res) => updatePhysician(req, res));
 router.delete('/:physician_id', (req, res) => deactivatePhysician(req, res));
