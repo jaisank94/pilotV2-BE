@@ -9,6 +9,10 @@ const clinicSchema = new Schema({
     group: { type: Number, default: 5 },
     reset_passwordToken: { type: String },
     reset_passwordExpiry: { type: Date },
+    user_id: {
+        type: Schema.Types.ObjectId,
+        ref: 'Auth'
+    },
     patients: [{
         type: Schema.Types.ObjectId,
         ref: 'Patient'

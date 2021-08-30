@@ -8,7 +8,7 @@ const Physician = require("../physicians/physician.model");
 
 getAllPatient = async (data, response) => {
     try {
-        const patients = await Patient.find(data.params);
+        const patients = await Patient.find(data.query);
         handleSuccess(response, 'Patient List', 200, patients);
     } catch (error) {
         handleError(response, error.message, error.status);
@@ -18,7 +18,7 @@ getAllPatient = async (data, response) => {
 registerPatient = async (data, response) => {
     try {
         const patient = new Patient(data.body);
-        patient.save();
+        await patient.save();
 
         handleSuccess(response, 'Patient added', 201, patient);
     } catch (error) {

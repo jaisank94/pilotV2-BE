@@ -27,7 +27,7 @@ loginUser = async (data, response) => {
 
 registerUser = async (data) => {
     try {
-        if (data.body.email && data.body.password && data.body.first_name) {
+        if (data.body.email && data.body.password) {
             const userData = getUserData(data);
             const user = new Auth(userData);
             await user.save();

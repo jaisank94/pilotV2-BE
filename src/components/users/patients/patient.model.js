@@ -28,6 +28,8 @@ const patientSchema = new Schema({
     email: { type: String, lowercase: true },
     address: { type: String },
     alt_email: { type: String },
+    access_code: { type: String },
+    prescriber: { type: String },
     opened_by: {
         name: { typr: String },
         admin: { typr: String }

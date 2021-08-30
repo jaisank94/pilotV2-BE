@@ -10,7 +10,7 @@ const group = ['-', 'patient', 'pharmacy tech', 'pharmacist', 'physician', 'clin
 const awsKeys = {
     id: '***REMOVED***',
     secret_key: '***REMOVED***',
-    bucket_name: 'pilot-data'
+    bucket_name: 'pilot-uploads'
 };
 
 module.exports = { jwtValues, sendgridKey, group, awsKeys };

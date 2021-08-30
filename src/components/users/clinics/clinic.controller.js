@@ -6,16 +6,15 @@ const Clinic = require("./clinic.model");
 addClinic = async (data, response) => {
     try {
         if (data.body.name) {
+            // const user = await registerUser(data);
+            // data.body['user_id'] = user._id;
 
-            const user = await registerUser(data);
-            data.body['user_id'] = user._id;
+            // const clinic = new Clinic(data.body);
+            // await clinic.save();
 
-            const clinic = new Clinic(data.body);
-            await clinic.save();
-
-            handleSuccess(response, 'Clinic Added', 201, clinic);
             const bucket = `/clinic/${data.body.name}`;
-            // const logo = await uploadFile(bucket, data.files[0]);
+            const logo = await uploadFile(bucket, data.files[0]);
+            handleSuccess(response, 'Clinic Added', 201, logo);
 
         }
         else {
