@@ -2,6 +2,8 @@ const express = require('express');
 const router = new express.Router();
 const multer = require('multer');
 
+const userAuth = require('../../../middleware/user.auth');
+
 const uploadConfig = multer({
     limits: { fileSize: 10000000 }
 });
@@ -13,14 +15,15 @@ const { awsKeys } = require("../../../config/environment");
 //     secretAccessKey: awsKeys.secret_key
 // });
 
-const { addClinic, updateClinic, getAllClinic, getClinicreq, deleteClinic } = require('./clinic.controller');
+const { addClinic, updateClinic, getClinicInfo, getClinicData, deleteClinic } = require('./clinic.controller');
 const Clinic = require('./clinic.model');
 const { registerUser } = require('../../auth/auth.controller');
 const { handleSuccess } = require('../../../utils/reponses');
 
 // router.get('/', (req, res) => getAllClinic(req, res));
 // router.post('/', uploadConfig.array('file'), (req, res) => addClinic(req, res));
-router.get('/:clinic_id', (req, res) => getClinicreq(req, res));
+router.get('/', userAuth, (req, res) => getClinicInfo(req, res));
+router.get('/:clinic_id', (req, res) => getClinicData(req, res));
 router.patch('/:clinic_id', uploadConfig.single('file'), (req, res) => updateClinic(req, res));
 router.delete('/:clinic_id', (req, res) => deleteClinic(req, res));
 

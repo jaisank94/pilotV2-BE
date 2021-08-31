@@ -1,4 +1,6 @@
 const { Schema, model } = require('mongoose');
+
+const Clinic = require('../clinics/clinic.model');
 const { commonUserSchema } = require('../shared/user.model');
 
 const pharmacistSchema = new Schema({
@@ -16,6 +18,19 @@ const pharmacistSchema = new Schema({
         ref: 'Physician'
     }]
 }, { timestamps: true });
+
+pharmacistSchema.pre('save', async function (next) {
+    const pharmacist = this;
+
+    if (pharmacist.clinic.length > 0) {
+        await Clinic.updateOne(
+            { _id: pharmacist.clinic },
+            { $push: { pharmacist: pharmacist._id } }
+        )
+    }
+
+    next();
+});
 
 const Pharmacist = model('Pharmacist', pharmacistSchema);
 

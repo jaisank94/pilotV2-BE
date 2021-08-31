@@ -1,12 +1,13 @@
 const { Schema, model } = require('mongoose');
 
 const clinicSchema = new Schema({
-    name: { type: String, lowercase: true, required: true },
+    first_name: { type: String, lowercase: true, required: true },
     logo: {
         name: { type: String },
         url: { type: String }
     },
     group: { type: Number, default: 5 },
+    last_login: { type: Date },
     reset_passwordToken: { type: String },
     reset_passwordExpiry: { type: Date },
     user_id: {

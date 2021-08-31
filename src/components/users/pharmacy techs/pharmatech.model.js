@@ -7,7 +7,7 @@ const Physician = require("../physicians/physician.model");
 
 const pharmatechSchema = new Schema({
     ...commonUserSchema,
-    pharmatech: [{
+    patients: [{
         type: Schema.Types.ObjectId,
         ref: 'Patient'
     }],
@@ -20,19 +20,19 @@ const pharmatechSchema = new Schema({
 pharmatechSchema.pre('save', async function (next) {
     const pharmatech = this;
 
-    if (pharmatech.clinic) {
+    if (pharmatech.clinic.length > 0) {
         await Clinic.updateOne(
             { _id: pharmatech.clinic },
             { $push: { pharmatech: pharmatech._id } }
         )
     }
-    if (pharmatech.pharmacist) {
+    if (pharmatech.pharmacist.length > 0) {
         await Pharmacist.updateOne(
             { _id: pharmatech.pharmacist },
             { $push: { pharmatech: pharmatech._id } }
         )
     }
-    if (pharmatech.physician) {
+    if (pharmatech.physician.length > 0) {
         await Physician.updateOne(
             { _id: pharmatech.physician },
             { $push: { pharmatech: pharmatech._id } }

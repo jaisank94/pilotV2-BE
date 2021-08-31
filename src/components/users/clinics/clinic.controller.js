@@ -65,10 +65,22 @@ updateClinic = async (data, response) => {
 //     }
 // }
 
+getClinicInfo = async (data, response) => {
+    try {
+        const clinic = await Clinic.findOneAndUpdate({ user_id: data.user_id }, { $set: { 'last_login': Date.now() } }, { new: true })
+            .select('first_name last_name last_login ')
+
+        handleSuccess(response, 'User data', 200, clinic);
+
+    } catch (error) {
+        handleError(response, error.message, error.status);
+    }
+}
+
 getClinicData = async (data, response) => {
     try {
         const clinicData = await Clinic.findById(data.params.clinic_id).populate(data.query.data);
-        handleSuccess(response, 'Clinic data', 200, clinicData);
+        handleSuccess(response, 'Clinic data', 200, clinicData[data.query.data]);
     } catch (error) {
         handleError(response, error.message, error.status, error);
     }
@@ -83,4 +95,4 @@ deleteClinic = async (data, response) => {
     }
 }
 
-module.exports = { addClinic, updateClinic, getClinicData, deleteClinic };
+module.exports = { addClinic, getClinicInfo, updateClinic, getClinicData, deleteClinic };

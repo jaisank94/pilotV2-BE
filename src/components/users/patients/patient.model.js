@@ -58,25 +58,25 @@ const patientSchema = new Schema({
 patientSchema.pre('save', async function (next) {
     const patient = this;
 
-    if (patient.clinic) {
+    if (patient.clinic.length > 0) {
         await Clinic.updateOne(
             { _id: patient.clinic },
             { $push: { patients: patient._id } }
         )
     }
-    if (patient.pharmacist) {
+    if (patient.pharmacist.length > 0) {
         await Pharmacist.updateOne(
             { _id: patient.pharmacist },
             { $push: { patients: patient._id } }
         )
     }
-    if (patient.pharmatech) {
+    if (patient.pharmatech.length > 0) {
         await Pharmatech.updateOne(
             { _id: patient.pharmatech },
             { $push: { patients: patient._id } }
         )
     }
-    if (patient.physician) {
+    if (patient.physician.length > 0) {
         await Physician.updateOne(
             { _id: patient.physician },
             { $push: { patients: patient._id } }

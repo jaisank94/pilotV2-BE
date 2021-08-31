@@ -81,4 +81,4 @@ deactivatePhysician = async (data, response) => {
     }
 }
 
-module.exports = { addPhysician, getPhysiciancData, updatePhysician, deactivatePhysician };
+module.exports = { addPhysician, getPhysicianInfo, getPhysiciancData, updatePhysician, deactivatePhysician };
