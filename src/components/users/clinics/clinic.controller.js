@@ -51,19 +51,19 @@ updateClinic = async (data, response) => {
     }
 }
 
-// getAllClinic = async (data, response) => {
-//     try {
-//         let searchQuery = {};
-//         for (let query in data.query) {
-//             searchQuery[query] = { $regex: data.query[query], $options: "i" }
-//         }
+getAllClinic = async (data, response) => {
+    try {
+        // let searchQuery = {};
+        // for (let query in data.query) {
+        //     searchQuery[query] = { $regex: data.query[query], $options: "i" }
+        // }
 
-//         const clinicList = await Clinic.find(searchQuery);
-//         handleSuccess(response, 'Clinic list', 200, clinicList);
-//     } catch (error) {
-//         handleError(response, error.message, error.status, error);
-//     }
-// }
+        const clinicList = await Clinic.find().select('first_name');
+        handleSuccess(response, 'Clinic list', 200, clinicList);
+    } catch (error) {
+        handleError(response, error.message, error.status, error);
+    }
+}
 
 getClinicInfo = async (data, response) => {
     try {

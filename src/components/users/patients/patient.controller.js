@@ -8,7 +8,9 @@ const Physician = require("../physicians/physician.model");
 
 getAllPatient = async (data, response) => {
     try {
-        const patients = await Patient.find(data.query);
+        const patients = await Patient.find(data.query)
+            // .populate('clinic pharmacist pharmatech physician', 'first_name last_name')
+            .populate('reports', 'time_outputs');
         handleSuccess(response, 'Patient List', 200, patients);
     } catch (error) {
         handleError(response, error.message, error.status);
@@ -74,4 +76,12 @@ deactivatePatient = async (data, response) => {
     }
 }
 
-module.exports = { getAllPatient, registerPatient, getPatientData, updatePatient, deactivatePatient };
+reAssign = async (data, response) => {
+    try {
+
+    } catch (error) {
+        handleError(response, error.message, error.status);
+    }
+}
+
+module.exports = { getAllPatient, registerPatient, getPatientData, updatePatient, deactivatePatient, reAssign };

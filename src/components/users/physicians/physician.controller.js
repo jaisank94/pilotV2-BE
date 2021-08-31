@@ -48,6 +48,15 @@ getPhysiciancData = async (data, response) => {
     }
 }
 
+getAllPhysician = async (data, response) => {
+    try {
+        const physicianList = await Physician.find().select('first_name last_name');
+        handleSuccess(response, 'Pharmacist list', 200, physicianList);
+    } catch (error) {
+        handleError(response, error.message, error.status);
+    }
+}
+
 updatePhysician = async (data, response) => {
     try {
         if (!data.body.email) {
@@ -81,4 +90,4 @@ deactivatePhysician = async (data, response) => {
     }
 }
 
-module.exports = { addPhysician, getPhysicianInfo, getPhysiciancData, updatePhysician, deactivatePhysician };
+module.exports = { addPhysician, getPhysicianInfo, getPhysiciancData, getAllPhysician, updatePhysician, deactivatePhysician };

@@ -48,6 +48,15 @@ getPharmatechcData = async (data, response) => {
     }
 }
 
+getAllPharmatech = async (data, response) => {
+    try {
+        const pharmatechList = await Pharmatech.find().select('first_name last_name');
+        handleSuccess(response, 'Pharmacist list', 200, pharmatechList);
+    } catch (error) {
+        handleError(response, error.message, error.status);
+    }
+}
+
 updatePharmatech = async (data, response) => {
     try {
         if (!data.body.email) {
@@ -81,4 +90,4 @@ deactivatePharmatech = async (data, response) => {
     }
 }
 
-module.exports = { addPharmatech, getPharmaTechInfo, getPharmatechcData, updatePharmatech, deactivatePharmatech };
+module.exports = { addPharmatech, getPharmaTechInfo, getPharmatechcData, getAllPharmatech, updatePharmatech, deactivatePharmatech };
