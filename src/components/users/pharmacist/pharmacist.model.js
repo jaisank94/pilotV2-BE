@@ -22,7 +22,7 @@ const pharmacistSchema = new Schema({
 pharmacistSchema.pre('save', async function (next) {
     const pharmacist = this;
 
-    if (pharmacist.clinic.length > 0) {
+    if (pharmacist.clinic && pharmacist.clinic.length > 0) {
         await Clinic.updateOne(
             { _id: pharmacist.clinic },
             { $push: { pharmacist: pharmacist._id } }
