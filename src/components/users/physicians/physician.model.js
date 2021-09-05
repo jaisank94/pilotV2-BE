@@ -7,10 +7,10 @@ const Pharmatech = require('../pharmacy techs/pharmatech.model');
 
 const physicianSchema = new Schema({
     ...commonUserSchema,
-    patients: [{
-        type: Schema.Types.ObjectId,
-        ref: 'Patient'
-    }],
+    // patients: [{
+    //     type: Schema.Types.ObjectId,
+    //     ref: 'Patient'
+    // }],
     pharmacist: [{
         type: Schema.Types.ObjectId,
         ref: 'Pharmacist'

@@ -50,7 +50,7 @@ getPhysiciancData = async (data, response) => {
 
 getAllPhysician = async (data, response) => {
     try {
-        const physicianList = await Physician.find().select('first_name last_name');
+        const physicianList = await Physician.find(data.query).select('first_name last_name dob last_login');
         handleSuccess(response, 'Pharmacist list', 200, physicianList);
     } catch (error) {
         handleError(response, error.message, error.status);

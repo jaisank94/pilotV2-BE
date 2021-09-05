@@ -50,7 +50,7 @@ getPharmatechcData = async (data, response) => {
 
 getAllPharmatech = async (data, response) => {
     try {
-        const pharmatechList = await Pharmatech.find().select('first_name last_name');
+        const pharmatechList = await Pharmatech.find(data.query).select('first_name last_name dob last_login');
         handleSuccess(response, 'Pharmacist list', 200, pharmatechList);
     } catch (error) {
         handleError(response, error.message, error.status);

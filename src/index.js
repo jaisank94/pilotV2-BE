@@ -8,6 +8,8 @@ const { pharmacistRouter } = require('./components/users/pharmacist');
 const { pharmatechRouter } = require('./components/users/pharmacy techs');
 const { physicianRouter } = require('./components/users/physicians');
 const { clinicRouter } = require('./components/users/clinics');
+const sharedRouter = require('./components/seed/shared.controller');
+const seedRouter = require('./components/seed/seed.controller');
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -21,6 +23,7 @@ app.use('/pharmatech', pharmatechRouter);
 app.use('/pharmacist', pharmacistRouter);
 app.use('/physician', physicianRouter);
 app.use('/clinic', clinicRouter);
-
+app.use('/seed', seedRouter);
+app.use(sharedRouter);
 
 app.listen(port, () => console.log(`PilotV2 server is up at port ${port}`))

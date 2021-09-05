@@ -14,22 +14,22 @@ const clinicSchema = new Schema({
         type: Schema.Types.ObjectId,
         ref: 'Auth'
     },
-    patients: [{
-        type: Schema.Types.ObjectId,
-        ref: 'Patient'
-    }],
-    pharmatech: [{
-        type: Schema.Types.ObjectId,
-        ref: 'PharmaTech'
-    }],
-    physician: [{
-        type: Schema.Types.ObjectId,
-        ref: 'Physician'
-    }],
-    pharmacist: [{
-        type: Schema.Types.ObjectId,
-        ref: 'Pharmacist'
-    }],
+    // patients: [{
+    //     type: Schema.Types.ObjectId,
+    //     ref: 'Patient'
+    // }],
+    // pharmatech: [{
+    //     type: Schema.Types.ObjectId,
+    //     ref: 'PharmaTech'
+    // }],
+    // physician: [{
+    //     type: Schema.Types.ObjectId,
+    //     ref: 'Physician'
+    // }],
+    // pharmacist: [{
+    //     type: Schema.Types.ObjectId,
+    //     ref: 'Pharmacist'
+    // }],
 }, { timestamps: true });
 
 const Clinic = model('Clinic', clinicSchema);

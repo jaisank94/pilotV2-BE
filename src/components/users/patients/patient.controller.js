@@ -41,7 +41,7 @@ getPatientData = async (data, response) => {
 updatePatient = async (data, response) => {
     try {
         const patient = await Patient.findByIdAndUpdate(data.params.patient_id, data.body, { new: true });
-        handleSuccess(response, 'Patient Data', 200, patient);
+        handleSuccess(response, 'Patient Data updated', 200, patient);
     } catch (error) {
         handleError(response, error.message, error.status);
     }
