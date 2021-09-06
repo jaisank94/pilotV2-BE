@@ -10,7 +10,7 @@ getAllPatient = async (data, response) => {
     try {
         const patients = await Patient.find(data.query)
             // .populate('clinic pharmacist pharmatech physician', 'first_name last_name')
-            .populate('reports', 'time_outputs');
+            .populate('reports', 'time_outputs opened_on updatedAt opened_by');
         handleSuccess(response, 'Patient List', 200, patients);
     } catch (error) {
         handleError(response, error.message, error.status);
