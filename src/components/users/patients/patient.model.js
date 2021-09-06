@@ -30,11 +30,6 @@ const patientSchema = new Schema({
     alt_email: { type: String },
     access_code: { type: String },
     prescriber: { type: String },
-    opened_by: {
-        name: { typr: String },
-        admin: { typr: String }
-    },
-    opened_on: { type: Date },
     edited_on: { type: Date },
     attorney: attorneySchema,
     reports: [{

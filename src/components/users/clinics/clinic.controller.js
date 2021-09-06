@@ -68,7 +68,7 @@ getAllClinic = async (data, response) => {
 getClinicInfo = async (data, response) => {
     try {
         const clinic = await Clinic.findOneAndUpdate({ user_id: data.user_id }, { $set: { 'last_login': Date.now() } }, { new: true })
-            .select('first_name last_name last_login ')
+            .select('first_name last_name last_login group')
 
         handleSuccess(response, 'User data', 200, clinic);
 

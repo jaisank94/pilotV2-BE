@@ -1,11 +1,43 @@
+const { findInteraction } = require("../../utils/query");
 const { handleError, handleSuccess } = require("../../utils/reponses");
+const Patient = require("../users/patients/patient.model");
 const Report = require("./report.model");
 
-getReportData = async (data, response) => {
+addReport = async (data, response) => {
     try {
-        const reportData = await Report.findById(data.params.report_id);
-        handleSuccess(response, 'Report Data', 200, reportData);
+        const report = new Report(data.body);
+        await report.save();
+
+        await Patient.updateOne(
+            { _id: data.body.patient },
+            {
+                $push: {
+                    reports: {
+                        $each: [report._id],
+                        $postion: 0
+                    }
+                }
+            }
+        );
+
+        handleSuccess(response, 'Report Created', 201, report);
     } catch (error) {
         handleError(response, error.message, error.status);
     }
 }
+
+getReportData = async (data, response) => {
+    try {
+        const reportData = await Report.findByIdAndUpdate(data.params.report_id, data.body, { new: true })
+            .populate('patient');
+
+        let interactions = await findInteraction(reportData.medication_data.med_history)
+
+        handleSuccess(response, 'Report Data', 200, { reportData, interactions });
+    } catch (error) {
+        console.log(error);
+        handleError(response, error.message, error.status);
+    }
+}
+
+module.exports = { getReportData, addReport };

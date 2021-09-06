@@ -22,7 +22,7 @@ addPharmatech = async (data, response) => {
 getPharmaTechInfo = async (data, response) => {
     try {
         const pharmatech = await Pharmatech.findOneAndUpdate({ user_id: data.user_id }, { $set: { 'last_login': Date.now() } }, { new: true })
-            .select('first_name last_name last_login ')
+            .select('first_name last_name last_login group')
             .populate({
                 path: 'last_patient.patient',
                 select: 'first_name last_name',

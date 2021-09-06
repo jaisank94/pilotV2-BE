@@ -61,29 +61,35 @@ const reportSchema = new Schema({
         ...adminComments
     },
     medication_data: {
-        med_history: {
-            drug: {
-                type: Schema.Types.ObjectId,
-                ref: 'Drug',
-            },
-            ...medicationCommonSchema,
-            ...adminComments
-        },
-        other_med_history: {
-            drug: { type: String },
-            ...medicationCommonSchema,
-            ...adminComments
-        },
+        med_history: [
+            {
+                drug: {
+                    type: Schema.Types.ObjectId,
+                    ref: 'Drug',
+                },
+                ...medicationCommonSchema,
+                ...adminComments
+            }
+        ],
+        other_med_history: [
+            {
+                drug: { type: String },
+                ...medicationCommonSchema,
+                ...adminComments
+            }
+        ],
         alerts: [alertSchema],
         discontinued_drug: { String },
         ...adminComments
     },
     otc_data: {
-        otc: {
-            drug: { type: String },
-            ...medicationCommonSchema,
-            ...adminComments
-        },
+        otc: [
+            {
+                drug: { type: String },
+                ...medicationCommonSchema,
+                ...adminComments
+            }
+        ],
         discontinued_drug: { String },
         ...adminComments
     },
@@ -124,6 +130,11 @@ const reportSchema = new Schema({
         ref: 'Patient',
         required: true
     },
+    opened_by: {
+        name: { type: String },
+        admin: { type: String }
+    },
+    opened_on: { type: Date },
     completed: {
         type: Boolean,
         default: false

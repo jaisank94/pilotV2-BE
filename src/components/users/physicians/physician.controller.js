@@ -22,7 +22,7 @@ addPhysician = async (data, response) => {
 getPhysicianInfo = async (data, response) => {
     try {
         const physician = await Physician.findOneAndUpdate({ user_id: data.user_id }, { $set: { 'last_login': Date.now() } }, { new: true })
-            .select('first_name last_name last_login ')
+            .select('first_name last_name last_login group')
             .populate({
                 path: 'last_patient.patient',
                 select: 'first_name last_name',
