@@ -58,7 +58,7 @@ getAllClinic = async (data, response) => {
         //     searchQuery[query] = { $regex: data.query[query], $options: "i" }
         // }
 
-        const clinicList = await Clinic.find().select('first_name');
+        const clinicList = await Clinic.find(data.query).select('first_name last_login');
         handleSuccess(response, 'Clinic list', 200, clinicList);
     } catch (error) {
         handleError(response, error.message, error.status, error);
@@ -68,7 +68,7 @@ getAllClinic = async (data, response) => {
 getClinicInfo = async (data, response) => {
     try {
         const clinic = await Clinic.findOneAndUpdate({ user_id: data.user_id }, { $set: { 'last_login': Date.now() } }, { new: true })
-            .select('first_name last_name last_login group')
+            .select('first_name last_login group')
 
         handleSuccess(response, 'User data', 200, clinic);
 

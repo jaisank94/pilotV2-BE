@@ -11,6 +11,7 @@ const { clinicRouter } = require('./components/users/clinics');
 const sharedRouter = require('./components/seed/shared.controller');
 const seedRouter = require('./components/seed/seed.controller');
 const { reportRouter } = require('./components/reports');
+const { adminRouter } = require('./components/users/admins');
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -19,6 +20,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use('', authRouter);
+app.use('/admin', adminRouter);
 app.use('/patient', patientRouter);
 app.use('/pharmatech', pharmatechRouter);
 app.use('/pharmacist', pharmacistRouter);

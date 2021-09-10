@@ -5,7 +5,7 @@ const jwtValues = {
 
 const sendgridKey = '***REMOVED***';
 
-const group = ['-', 'patient', 'pharmacy tech', 'pharmacist', 'physician', 'clinic', 'super admin', 'practitioner'];
+const group = ['-', 'patient', 'pharmacy tech', 'pharmacist', 'physician', 'clinic', 'practitioner', 'super admin'];
 
 const awsKeys = {
     id: '***REMOVED***',
