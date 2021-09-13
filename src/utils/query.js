@@ -1,4 +1,4 @@
-const Interaction = require("../components/seed/interaction.model");
+const Interaction = require("../components/data/interaction.model");
 
 findInteraction = async (medications) => {
     medications = medications.map(element => { return element.drug.brand_name })

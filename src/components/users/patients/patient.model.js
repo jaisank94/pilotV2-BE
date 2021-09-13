@@ -11,6 +11,7 @@ const { commonUserSchema } = require("../shared/user.model");
 const attorneySchema = new Schema({
     name: { type: String },
     relationship: { type: String },
+    other_relationship: { type: String },
     phone: { type: Number },
     email: {
         type: String,

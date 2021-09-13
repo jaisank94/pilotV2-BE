@@ -113,4 +113,4 @@ router.post('/interaction', async (req, res) => {
 //     }
 // })
 
-module.exports = router
+module.exports.seedRouter = router

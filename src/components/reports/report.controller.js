@@ -29,15 +29,27 @@ addReport = async (data, response) => {
 getReportData = async (data, response) => {
     try {
         const reportData = await Report.findByIdAndUpdate(data.params.report_id, data.body, { new: true })
-            .populate('patient');
+            .populate('patient medication_data.med_history.drug');
 
-        let interactions = await findInteraction(reportData.medication_data.med_history)
+        let interactions = await findInteraction(reportData.medication_data.med_history);
 
         handleSuccess(response, 'Report Data', 200, { reportData, interactions });
     } catch (error) {
-        console.log(error);
         handleError(response, error.message, error.status);
     }
 }
 
-module.exports = { getReportData, addReport };
+updateReport = async (data, response) => {
+    try {
+        const reportData = await Report.findByIdAndUpdate(data.params.report_id, data.body, { new: true })
+            .populate('patient');
+        let interactions = await findInteraction(reportData.medication_data.med_history);
+
+        handleSuccess(response, 'Report Data', 200, { reportData, interactions });
+
+    } catch (error) {
+        handleError(response, error.message, error.status);
+    }
+}
+
+module.exports = { getReportData, addReport, updateReport };

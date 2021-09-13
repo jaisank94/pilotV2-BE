@@ -1,8 +1,10 @@
 const express = require('express');
-const { getReportData, addReport } = require('./report.controller');
+
+const { getReportData, addReport, updateReport } = require('./report.controller');
 const router = new express.Router();
 
 router.post('/', (req, res) => addReport(req, res));
 router.post('/:report_id', (req, res) => getReportData(req, res));
+router.patch('/:report_id', (req, res) => updateReport(req, res))
 
 module.exports.reportRouter = router;
