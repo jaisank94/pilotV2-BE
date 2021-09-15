@@ -42,7 +42,7 @@ getReportData = async (data, response) => {
 updateReport = async (data, response) => {
     try {
         const reportData = await Report.findByIdAndUpdate(data.params.report_id, data.body, { new: true })
-            .populate('patient');
+            .populate('patient', 'first_name last_name');
         let interactions = await findInteraction(reportData.medication_data.med_history);
 
         handleSuccess(response, 'Report Data', 200, { reportData, interactions });
