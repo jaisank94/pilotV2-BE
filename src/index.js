@@ -12,6 +12,7 @@ const { reportRouter } = require('./components/reports');
 const { adminRouter } = require('./components/users/admins');
 const { seedRouter } = require('./components/data/seed.controller');
 const { dataRouter } = require('./components/data/data.controller');
+const { practitionerRouter } = require('./components/users/practitioners');
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -22,6 +23,7 @@ app.use(express.json());
 app.use('', authRouter);
 app.use('/admin', adminRouter);
 app.use('/patient', patientRouter);
+app.use('/practitioner', practitionerRouter);
 app.use('/pharmatech', pharmatechRouter);
 app.use('/pharmacist', pharmacistRouter);
 app.use('/physician', physicianRouter);
