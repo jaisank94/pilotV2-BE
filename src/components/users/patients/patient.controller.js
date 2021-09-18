@@ -47,6 +47,18 @@ updatePatient = async (data, response) => {
     }
 }
 
+updateManyPatients = async (data, response) => {
+    try {
+        await Patient.updateMany(
+            { _id: { $in: data.body.patient_id } },
+            { $set: { ...data.body.change_data } }
+        );
+        handleSuccess(response, 'Patients Data updated', 200);
+    } catch (error) {
+        handleError(response, error.message, error.status);
+    }
+}
+
 deactivatePatient = async (data, response) => {
     try {
         if (data.query.is_delete) {
@@ -76,12 +88,4 @@ deactivatePatient = async (data, response) => {
     }
 }
 
-reAssign = async (data, response) => {
-    try {
-
-    } catch (error) {
-        handleError(response, error.message, error.status);
-    }
-}
-
-module.exports = { getAllPatient, registerPatient, getPatientData, updatePatient, deactivatePatient, reAssign };
+module.exports = { getAllPatient, registerPatient, getPatientData, updatePatient, deactivatePatient, updateManyPatients };
