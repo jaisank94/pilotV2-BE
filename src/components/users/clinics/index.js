@@ -39,9 +39,9 @@ const s3 = new AWS.S3({
 router.post('/', upload.array('files'), async (req, res) => {
     try {
 
+        req.body['group'] = 5;
         const user = await registerUser(req);
         req.body['user_id'] = user._id;
-        req.body['group'] = 5;
 
         let clinic = new Clinic(req.body);
         await clinic.save();
