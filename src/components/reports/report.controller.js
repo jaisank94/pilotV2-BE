@@ -14,7 +14,7 @@ addReport = async (data, response) => {
                 $push: {
                     reports: {
                         $each: [report._id],
-                        $postion: 0
+                        $position: 0
                     }
                 }
             }
