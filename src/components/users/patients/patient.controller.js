@@ -61,28 +61,28 @@ updateManyPatients = async (data, response) => {
 
 deactivatePatient = async (data, response) => {
     try {
-        if (data.query.is_delete) {
-            const patient = await Patient.findByIdAndDelete(data.params.patient_id);
-            for (let index = 0; index < patient.clinic.length; index++) {
-                await Clinic.findByIdAndUpdate(patient.clinic[index], { $pull: { patients: patient._id } });
-            }
-            for (let index = 0; index < patient.pharmacist.length; index++) {
-                await Pharmacist.findByIdAndUpdate(patient.pharmacist[index], { $pull: { patients: patient._id } });
-            }
-            for (let index = 0; index < patient.pharmatech.length; index++) {
-                await Pharmatech.findByIdAndUpdate(patient.pharmatech[index], { $pull: { patients: patient._id } });
-            }
-            for (let index = 0; index < patient.physician.length; index++) {
-                await Physician.findByIdAndUpdate(patient.physician[index], { $pull: { patients: patient._id } });
-            }
-            await Report.deleteMany({ patient: patient._id });
-            Pharmacist.deleteMany()
-            handleSuccess(response, 'Patient deleted', 204);
-        }
-        else {
-            await Patient.findByIdAndUpdate(data.params.patient_id, { is_active: false });
-            handleSuccess(response, 'Patient deactivated', 200);
-        }
+        // if (data.query.is_delete) {
+        //     const patient = await Patient.findByIdAndDelete(data.params.patient_id);
+        //     for (let index = 0; index < patient.clinic.length; index++) {
+        //         await Clinic.findByIdAndUpdate(patient.clinic[index], { $pull: { patients: patient._id } });
+        //     }
+        //     for (let index = 0; index < patient.pharmacist.length; index++) {
+        //         await Pharmacist.findByIdAndUpdate(patient.pharmacist[index], { $pull: { patients: patient._id } });
+        //     }
+        //     for (let index = 0; index < patient.pharmatech.length; index++) {
+        //         await Pharmatech.findByIdAndUpdate(patient.pharmatech[index], { $pull: { patients: patient._id } });
+        //     }
+        //     for (let index = 0; index < patient.physician.length; index++) {
+        //         await Physician.findByIdAndUpdate(patient.physician[index], { $pull: { patients: patient._id } });
+        //     }
+        //     await Report.deleteMany({ patient: patient._id });
+        //     Pharmacist.deleteMany()
+        //     handleSuccess(response, 'Patient deleted', 204);
+        // }
+        // else {
+        await Patient.findByIdAndUpdate(data.params.patient_id, { is_active: false });
+        handleSuccess(response, 'Patient deactivated', 200);
+        // }
     } catch (error) {
         handleError(response, error.message, error.status);
     }

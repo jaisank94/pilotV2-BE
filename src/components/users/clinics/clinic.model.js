@@ -14,6 +14,7 @@ const clinicSchema = new Schema({
         type: Schema.Types.ObjectId,
         ref: 'Auth'
     },
+    is_active: { type: Boolean, default: true },
     // patients: [{
     //     type: Schema.Types.ObjectId,
     //     ref: 'Patient'

@@ -29,8 +29,18 @@ getPractitionerInfo = async (data, response) => {
     }
 }
 
+updatePractitioner = async (data, response) => {
+    try {
+        const updatedPractitioner = await Practitioner.findByIdAndUpdate(data.params.practitioner_id, data.body, { new: true });
+        handleSuccess(response, 'Practitioner updated', 200, updatedPractitioner);
+    } catch (error) {
+        handleError(response, error.message, error.status);
+    }
+}
+
 getAllPractitioner = async (data, response) => {
     try {
+        data.query.is_active = true;
         const practitioner = await Practitioner.find(data.query).select('first_name last_name last_login');
         handleSuccess(response, 'Practitioner list', 200, practitioner);
     } catch (error) {
@@ -38,4 +48,4 @@ getAllPractitioner = async (data, response) => {
     }
 }
 
-module.exports = { addPractitioner, getPractitionerInfo, getAllPractitioner };
+module.exports = { addPractitioner, getPractitionerInfo, getAllPractitioner, updatePractitioner };

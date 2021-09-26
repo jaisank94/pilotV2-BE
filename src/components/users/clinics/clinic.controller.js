@@ -34,7 +34,7 @@ updateClinic = async (data, response) => {
         if (!data.body.email) {
             const bucket = `/clinic/${data.body.name}`;
 
-            const logo = await uploadFile(bucket, data.file);
+            // const logo = await uploadFile(bucket, data.file);
 
             const updatedClinic = await Clinic.findByIdAndUpdate(data.params.clinic_id, data.body, { new: true });
             handleSuccess(response, 'Clinic updated', 200, updatedClinic);
@@ -53,11 +53,7 @@ updateClinic = async (data, response) => {
 
 getAllClinic = async (data, response) => {
     try {
-        // let searchQuery = {};
-        // for (let query in data.query) {
-        //     searchQuery[query] = { $regex: data.query[query], $options: "i" }
-        // }
-
+        data.query.is_active = true;
         const clinicList = await Clinic.find(data.query).select('first_name last_login');
         handleSuccess(response, 'Clinic list', 200, clinicList);
     } catch (error) {
