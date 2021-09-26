@@ -1,7 +1,13 @@
-const { findInteraction } = require("../../utils/query");
+const htmlPdf = require('html-pdf');
+const path = require('path');
+const fs = require('fs');
+const AdmZip = require('adm-zip');
+
+const { findInteraction, returnDate } = require("../../utils/query");
 const { handleError, handleSuccess } = require("../../utils/reponses");
 const Patient = require("../users/patients/patient.model");
 const Report = require("./report.model");
+const htmlPage = require('../../utils/reportHtml');
 
 addReport = async (data, response) => {
     try {
@@ -52,4 +58,42 @@ updateReport = async (data, response) => {
     }
 }
 
-module.exports = { getReportData, addReport, updateReport };
+downloadReportPdf = async (data, response) => {
+    try {
+        const reportData = await Report.findOne({ _id: data.params.report_id })
+            .populate('medication_data.med_history.drug', '_id brand_name')
+            .populate({
+                path: 'patient',
+                populate: {
+                    path: 'clinic',
+                    model: 'Clinic'
+                }
+            });
+
+        const pdfOptions = {
+            "border": {
+                "bottom": "15px"
+            },
+            "header": {
+                "contents": ""
+            }
+        };
+
+        htmlPdf.create(htmlPage(reportData), pdfOptions)
+            .toFile(`src/assets/reports/${reportData.patient.first_name} ${reportData.patient.last_name} ${returnDate(reportData.createdAt)}.pdf`,
+                (err) => {
+                    if (err) {
+                        throw {
+                            status: 400,
+                            message: err.message
+                        }
+                    }
+
+                    response.sendFile(`${reportData.patient.first_name} ${reportData.patient.last_name} ${returnDate(reportData.createdAt)}.pdf`, { root: path.join(__dirname, '../../assets/reports') });
+                })
+    } catch (error) {
+        handleError(response, error.message, error.status);
+    }
+}
+
+module.exports = { getReportData, addReport, updateReport, downloadReportPdf };

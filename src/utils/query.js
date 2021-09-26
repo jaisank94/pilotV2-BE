@@ -24,4 +24,12 @@ findInteraction = async (medications) => {
 
 }
 
-module.exports = { findInteraction };
+returnDate = (date) => {
+    const day = date.getUTCDate();
+    const month = date.getUTCMonth() + 1;
+    const year = date.getUTCFullYear();
+    const dateString = `${month}-${day}-${year}`;
+    return dateString;
+}
+
+module.exports = { findInteraction, returnDate };
