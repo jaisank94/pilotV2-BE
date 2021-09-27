@@ -246,6 +246,12 @@ module.exports = (report) => {
         .pre-line{
             white-space: pre-line;
         }
+
+        .no-time{
+            font-size:18px;
+            text-align:center;
+            margin-right:20px;
+        }
     </style>
 
     <body>
@@ -633,8 +639,7 @@ const timeManage = (timeData, startDate, endDate) => {
 
     let timeView = '';
 
-    if (timeData.length > 0) {
-        timeView = timeView + `
+    timeView = timeView + `
     <div class="mt-40 page-break-before">
     <h4>Chronic Care Management Log</h4>
     <div class="row b-t b-l b-r">
@@ -651,6 +656,7 @@ const timeManage = (timeData, startDate, endDate) => {
                     <b class="word-col">Action/Description</b>
                 </div>`;
 
+    if (timeData.length > 0) {
         for (let i = 0; i < timeData[0].sub_date.length; i++) {
 
             if (checkDate(timeData[0].sub_date[i].date, startDate, endDate)) {
@@ -672,8 +678,6 @@ const timeManage = (timeData, startDate, endDate) => {
         }
 
         for (let i = 0; i < timeData[1].sub_date.length; i++) {
-
-
             if (checkDate(timeData[1].sub_date[i].date, startDate, endDate)) {
                 totalTime += timeData[1].sub_date[i].time ? timeData[1].sub_date[i].time : 0;
                 timeView = timeView + `<div class="col-md-3 b-b b-r">
@@ -690,12 +694,17 @@ const timeManage = (timeData, startDate, endDate) => {
             </div>`;
             }
         }
+    }
+    else {
+        timeView += `<div class="word-col col-md-12 no-time b-b">No timelog data.</div>`
+    }
 
-        timeView += `<div class="col-md-12 b-b">
+    timeView += `<div class="col-md-12 b-b">
                     <p>MONTHLY CCM TOTAL: ${totalTime} min</p>
                 </div>
                 </div>`;
-    }
+    // }
+
 
     return timeView;
 }
@@ -810,7 +819,7 @@ const concerns = (concernData) => {
 }
 
 const medInteractions = (interactionData) => {
-    let interaction = ` <div class="mt-40">
+    let interaction = ` <div class="mt-40 page-break-before">
     <h4>Medication Interactions</h4>`;
     if (interactionData.length > 0) {
 
