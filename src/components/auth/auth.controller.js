@@ -49,7 +49,8 @@ registerUser = async (data) => {
 updateUser = async (data, response) => {
     try {
         if (!data.body.email) {
-
+            await Auth.findByIdAndUpdate(data.user_id, data.body);
+            handleSuccess(response, 'password updated', 200);
         } else {
             throw {
                 status: 400,
