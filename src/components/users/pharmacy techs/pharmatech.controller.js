@@ -22,7 +22,7 @@ addPharmatech = async (data, response) => {
 getPharmaTechInfo = async (data, response) => {
     try {
         const pharmatech = await Pharmatech.findOneAndUpdate({ user_id: data.user_id }, { $set: { 'last_login': Date.now() } }, { new: true })
-            .select('first_name last_name last_login group')
+            .select('first_name last_name last_login group phone dob')
             .populate({
                 path: 'last_patient.patient',
                 select: 'first_name last_name',
@@ -60,16 +60,8 @@ getAllPharmatech = async (data, response) => {
 
 updatePharmatech = async (data, response) => {
     try {
-        if (!data.body.email) {
-            const updatedPharmatech = await Pharmatech.findByIdAndUpdate(data.params.pharmatech_id, data.body, { new: true });
-            handleSuccess(response, 'Pharmacy technician updated', 200, updatedPharmatech);
-        }
-        else {
-            throw {
-                status: 400,
-                message: "You can't change your email. Please connect to admin to change it."
-            }
-        }
+        const updatedPharmatech = await Pharmatech.findByIdAndUpdate(data.params.pharmatech_id, data.body, { new: true });
+        handleSuccess(response, 'Pharmacy technician updated', 200, updatedPharmatech);
     } catch (error) {
         handleError(response, error.message, error.status);
     }

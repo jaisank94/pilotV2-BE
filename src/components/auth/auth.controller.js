@@ -46,4 +46,19 @@ registerUser = async (data) => {
     }
 }
 
-module.exports = { loginUser, registerUser };
+updateUser = async (data, response) => {
+    try {
+        if (!data.body.email) {
+
+        } else {
+            throw {
+                status: 400,
+                message: "You can't change your email. Please connect to admin to change it."
+            }
+        }
+    } catch (error) {
+        handleError(response, error.message, error.status)
+    }
+}
+
+module.exports = { loginUser, registerUser, updateUser };

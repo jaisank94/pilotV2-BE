@@ -20,7 +20,7 @@ addPractitioner = async (data, response) => {
 getPractitionerInfo = async (data, response) => {
     try {
         const practitioner = await Practitioner.findOneAndUpdate({ user_id: data.user_id }, { $set: { 'last_login': Date.now() } }, { new: true })
-            .select('first_name last_name last_login group clinic')
+            .select('first_name last_name last_login group clinic phone dob')
 
         handleSuccess(response, 'User data', 200, practitioner);
 

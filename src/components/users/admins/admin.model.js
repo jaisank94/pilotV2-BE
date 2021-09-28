@@ -16,6 +16,7 @@ const adminSchema = Schema({
         type: Number,
         default: 7
     },
+    phone: { type: Number },
     reset_passwordToken: { type: String },
     reset_passwordExpiry: { type: Date },
     user_id: {

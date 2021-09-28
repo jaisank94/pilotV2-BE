@@ -41,7 +41,7 @@ const commonUserSchema = {
     files: [fileSchema],
     user_id: {
         type: Schema.Types.ObjectId,
-        ref: 'Auth'
+        ref: 'User'
     },
     last_login: { type: Date },
     last_patient: {

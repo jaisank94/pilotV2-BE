@@ -22,7 +22,7 @@ addPhysician = async (data, response) => {
 getPhysicianInfo = async (data, response) => {
     try {
         const physician = await Physician.findOneAndUpdate({ user_id: data.user_id }, { $set: { 'last_login': Date.now() } }, { new: true })
-            .select('first_name last_name last_login group')
+            .select('first_name last_name last_login group  phone dob')
             .populate({
                 path: 'last_patient.patient',
                 select: 'first_name last_name',
@@ -60,16 +60,8 @@ getAllPhysician = async (data, response) => {
 
 updatePhysician = async (data, response) => {
     try {
-        if (!data.body.email) {
-            const updatedPhysician = await Physician.findByIdAndUpdate(data.params.physician_id, data.body, { new: true });
-            handleSuccess(response, 'Physician updated', 200, updatedPhysician);
-        }
-        else {
-            throw {
-                status: 400,
-                message: "You can't change your email. Please connect to admin to change it."
-            }
-        }
+        const updatedPhysician = await Physician.findByIdAndUpdate(data.params.physician_id, data.body, { new: true });
+        handleSuccess(response, 'Physician updated', 200, updatedPhysician);
     } catch (error) {
         handleError(response, error.message, error.status);
     }

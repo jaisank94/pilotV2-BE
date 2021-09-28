@@ -22,15 +22,21 @@ addPharmacist = async (data, response) => {
 getPharmacistInfo = async (data, response) => {
     try {
         const pharmacist = await Pharmacist.findOneAndUpdate({ user_id: data.user_id }, { $set: { 'last_login': Date.now() } }, { new: true })
-            .select('first_name last_name last_login group')
-            .populate({
-                path: 'last_patient.patient',
-                select: 'first_name last_name',
-            })
-            .populate({
-                path: 'last_patient.report',
-                select: 'submitted createdAt time_outputs',
-            });
+            .select('first_name last_name last_login group phone dob user_id')
+            .populate([
+                {
+                    path: 'last_patient.patient',
+                    select: 'first_name last_name',
+                },
+                {
+                    path: 'last_patient.report',
+                    select: 'submitted createdAt time_outputs',
+                },
+                {
+                    path: 'user_id',
+                    model: 'User'
+                }
+            ])
 
         handleSuccess(response, 'User data', 200, pharmacist);
 
@@ -60,16 +66,8 @@ getAllPharmacist = async (data, response) => {
 
 updatePharmacist = async (data, response) => {
     try {
-        if (!data.body.email) {
-            const updatedPharmacist = await Pharmacist.findByIdAndUpdate(data.params.pharmacist_id, data.body, { new: true });
-            handleSuccess(response, 'Pharmacist updated', 200, updatedPharmacist);
-        }
-        else {
-            throw {
-                status: 400,
-                message: "You can't change your email. Please connect to admin to change it."
-            }
-        }
+        const updatedPharmacist = await Pharmacist.findByIdAndUpdate(data.params.pharmacist_id, data.body, { new: true });
+        handleSuccess(response, 'Pharmacist updated', 200, updatedPharmacist);
     } catch (error) {
         handleError(response, error.message, error.status);
     }

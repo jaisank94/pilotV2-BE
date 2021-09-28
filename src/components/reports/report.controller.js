@@ -96,4 +96,66 @@ downloadReportPdf = async (data, response) => {
     }
 }
 
-module.exports = { getReportData, addReport, updateReport, downloadReportPdf };
+downloadMultipleReports = async (data, response) => {
+    try {
+        const downloadName = "reports.zip";
+        let pdfOptions = {
+            "border": {
+                "bottom": "15px"
+            },
+            "header": {
+                "contents": ""
+            }
+        };
+        const zip = new AdmZip();
+
+        const usersReports = await Patient.find({
+            _id: data.body.id
+        }).populate({
+            path: 'reports',
+            populate: [
+                {
+                    path: 'medication_data.med_history.drug',
+                    model: 'Drug'
+                },
+                {
+                    path: 'patient',
+                    model: 'Patient',
+                    populate: {
+                        path: 'clinic',
+                        model: 'Clinic',
+                        select: 'logo first_name'
+                    }
+                },
+            ]
+        }).select('first_name last_name reports');
+
+        for (let userData of usersReports) {
+            const folderName = `${userData.first_name} ${userData.last_name}`;
+            if (userData.reports.length > 0) {
+                for (let reportData of userData.reports) {
+                    new Promise((resolve, reject) => {
+                        htmlPdf.create(htmlPage(reportData), pdfOptions).toFile(`src/assets/reports/${folderName}/${folderName}/${returnDate(reportData.createdAt)}.pdf`,
+                            (err) => {
+                                if (err) {
+                                    reject(err);
+                                }
+                                resolve(true);
+                            });
+                    }).then(data => {
+                        zip.addLocalFolder(path.join(__dirname, `../../assets/reports/${folderName}`));
+                    });
+                }
+            }
+        }
+
+        fs.writeFileSync(path.join(__dirname, `../../assets/reports/${downloadName}`), zip.toBuffer());
+
+        handleSuccess(response, 'Report Data', 200, usersReports);
+
+    } catch (error) {
+        handleError(response, error.message, error.status);
+    }
+}
+
+module.exports = { getReportData, addReport, updateReport, downloadReportPdf, downloadMultipleReports };
