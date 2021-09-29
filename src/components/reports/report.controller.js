@@ -99,14 +99,6 @@ downloadReportPdf = async (data, response) => {
 downloadMultipleReports = async (data, response) => {
     try {
         const downloadName = "reports.zip";
-        let pdfOptions = {
-            "border": {
-                "bottom": "15px"
-            },
-            "header": {
-                "contents": ""
-            }
-        };
         const zip = new AdmZip();
 
         const usersReports = await Patient.find({
@@ -130,32 +122,48 @@ downloadMultipleReports = async (data, response) => {
             ]
         }).select('first_name last_name reports');
 
-        for (let userData of usersReports) {
-            const folderName = `${userData.first_name} ${userData.last_name}`;
-            if (userData.reports.length > 0) {
-                for (let reportData of userData.reports) {
-                    new Promise((resolve, reject) => {
-                        htmlPdf.create(htmlPage(reportData), pdfOptions).toFile(`src/assets/reports/${folderName}/${folderName}/${returnDate(reportData.createdAt)}.pdf`,
-                            (err) => {
-                                if (err) {
-                                    reject(err);
-                                }
-                                resolve(true);
-                            });
-                    }).then(data => {
-                        zip.addLocalFolder(path.join(__dirname, `../../assets/reports/${folderName}`));
-                    });
+        let userCount = 0;
+        while (userCount <= usersReports.length - 1) {
+            const folderName = `${usersReports[userCount].first_name} ${usersReports[userCount].last_name}`;
+            let reportCount = 0;
+            if (usersReports[userCount].reports.length > 0) {
+                while (reportCount <= usersReports[userCount].reports.length - 1) {
+                    const createdFlag = await createReport(usersReports[userCount].reports[reportCount], folderName);
+                    if (createdFlag) {
+                        reportCount++;
+                    }
                 }
+                zip.addLocalFolder(path.join(__dirname, `../../assets/reports/${folderName}`));
             }
+            userCount++;
         }
 
         fs.writeFileSync(path.join(__dirname, `../../assets/reports/${downloadName}`), zip.toBuffer());
-
-        handleSuccess(response, 'Report Data', 200, usersReports);
-
+        response.sendFile(downloadName, { root: path.join(__dirname, '../../assets/reports') });
     } catch (error) {
         handleError(response, error.message, error.status);
     }
+}
+
+createReport = (data, folderName) => {
+    let pdfOptions = {
+        "border": {
+            "bottom": "15px"
+        },
+        "header": {
+            "contents": ""
+        }
+    };
+
+    return new Promise((resolve, reject) => {
+        htmlPdf.create(htmlPage(data), pdfOptions).toFile(`src/assets/reports/${folderName}/${folderName}/${returnDate(data.createdAt)}.pdf`,
+            (err) => {
+                if (err) {
+                    reject(false);
+                }
+                resolve(true);
+            });
+    });
 }
 
 module.exports = { getReportData, addReport, updateReport, downloadReportPdf, downloadMultipleReports };
