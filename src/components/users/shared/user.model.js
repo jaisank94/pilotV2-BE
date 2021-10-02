@@ -37,6 +37,10 @@ const commonUserSchema = {
         type: Schema.Types.ObjectId,
         ref: 'Clinic'
     }],
+    practitioner: [{
+        type: Schema.Types.ObjectId,
+        ref: 'Practitioner'
+    }],
     is_active: { type: Boolean, default: true },
     files: [fileSchema],
     user_id: {

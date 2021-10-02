@@ -37,10 +37,6 @@ const patientSchema = new Schema({
         type: Schema.Types.ObjectId,
         ref: 'Report'
     }],
-    practitioner: [{
-        type: Schema.Types.ObjectId,
-        ref: 'Practitioner'
-    }],
     pharmatech: [{
         type: Schema.Types.ObjectId,
         ref: 'PharmaTech'

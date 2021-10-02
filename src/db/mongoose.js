@@ -14,4 +14,4 @@ mongoose.connect('***REMOVED***', {
     useFindAndModify: false,
     useUnifiedTopology: true,
     autoIndex: true
-})
+});
