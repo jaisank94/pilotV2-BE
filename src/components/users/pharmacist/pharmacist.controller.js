@@ -36,7 +36,7 @@ getPharmacistInfo = async (data, response) => {
                     path: 'user_id',
                     model: 'User'
                 }
-            ])
+            ]);
 
         handleSuccess(response, 'User data', 200, pharmacist);
 

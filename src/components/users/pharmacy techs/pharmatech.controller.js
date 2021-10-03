@@ -22,15 +22,21 @@ addPharmatech = async (data, response) => {
 getPharmaTechInfo = async (data, response) => {
     try {
         const pharmatech = await Pharmatech.findOneAndUpdate({ user_id: data.user_id }, { $set: { 'last_login': Date.now() } }, { new: true })
-            .select('first_name last_name last_login group phone dob')
-            .populate({
-                path: 'last_patient.patient',
-                select: 'first_name last_name',
-            })
-            .populate({
-                path: 'last_patient.report',
-                select: 'submitted createdAt time_outputs',
-            });
+            .select('first_name last_name last_login group phone dob user_id')
+            .populate([
+                {
+                    path: 'last_patient.patient',
+                    select: 'first_name last_name',
+                },
+                {
+                    path: 'last_patient.report',
+                    select: 'submitted createdAt time_outputs',
+                },
+                {
+                    path: 'user_id',
+                    model: 'User'
+                }
+            ]);
 
         handleSuccess(response, 'User data', 200, pharmatech);
 

@@ -12,7 +12,7 @@ const clinicSchema = new Schema({
     reset_passwordExpiry: { type: Date },
     user_id: {
         type: Schema.Types.ObjectId,
-        ref: 'Auth'
+        ref: 'User'
     },
     is_active: { type: Boolean, default: true },
     // patients: [{
