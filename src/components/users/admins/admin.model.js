@@ -21,7 +21,7 @@ const adminSchema = Schema({
     reset_passwordExpiry: { type: Date },
     user_id: {
         type: Schema.Types.ObjectId,
-        ref: 'Auth'
+        ref: 'User'
     },
 }, { timestamps: true });
 
