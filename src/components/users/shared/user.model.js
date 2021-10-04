@@ -4,7 +4,6 @@ const { group } = require('../../../config/environment');
 
 const fileSchema = new Schema({
     name: { type: String },
-    type: { type: String },
     url: { type: String }
 }, { _id: false });
 

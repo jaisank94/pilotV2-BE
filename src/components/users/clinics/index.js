@@ -34,7 +34,7 @@ const upload = multer({
 const s3 = new AWS.S3({
     accessKeyId: awsKeys.id,
     secretAccessKey: awsKeys.secret_key
-})
+});
 
 router.post('/', upload.array('files'), async (req, res) => {
     try {
