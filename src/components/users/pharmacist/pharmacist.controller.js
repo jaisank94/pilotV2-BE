@@ -57,7 +57,7 @@ getPharmacistcData = async (data, response) => {
 getAllPharmacist = async (data, response) => {
     try {
         data.query.is_active = true;
-        const pharmacistList = await Pharmacist.find(data.query).select('first_name last_name dob last_login');
+        const pharmacistList = await Pharmacist.find(data.query).select('first_name last_name dob last_login practitioner clinic');
         handleSuccess(response, 'Pharmacist list', 200, pharmacistList);
     } catch (error) {
         handleError(response, error.message, error.status);

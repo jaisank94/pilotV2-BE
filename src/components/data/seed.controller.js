@@ -12,18 +12,23 @@ const drugsData = require('../../data/drugs.json')
 const surgeryData = require('../../data/surgery.json')
 const therapyData = require('../../data/therapy.json')
 const interactionData = require('../../data/interaction.json')
+const { handleError, handleSuccess } = require('../../utils/reponses')
 
-//Seed Prod Patients
-// router.post('/patients', async (req, res) => {
-//     try {
-//         await User.insertMany(prodUsers)
+const Auth = require('../auth/auth.model')
+const Patient = require('../users/patients/patient.model')
+const Pharmatech = require('../users/pharmacy techs/pharmatech.model')
+const Pharmacist = require('../users/pharmacist/pharmacist.model')
+const Physician = require('../users/physicians/physician.model')
+const Clinic = require('../users/clinics/clinic.model')
+const Report = require('../reports/report.model')
 
-//         res.send({ message: 'Patients seeded successfully !' })
-//     } catch (error) {
-//         res.status(500).send({ message: error.message })
-//     }
-// })
-
+const loginData = require('../../data/login.json');
+const patientData = require('../../data/patients.json');
+const pharmatechData = require('../../data/pharmatech.json');
+const pharmacistData = require('../../data/pharmacist.json');
+const physicianData = require('../../data/physician.json');
+const clinicData = require('../../data/clinic.json');
+const reportData = require('../../data/reports.json');
 
 //Seed Conditions
 router.post('/conditions', async (req, res) => {
@@ -34,7 +39,7 @@ router.post('/conditions', async (req, res) => {
     } catch (error) {
         res.status(500).send({ message: error.message })
     }
-})
+});
 
 //Seed Drugs
 router.post('/drugs', async (req, res) => {
@@ -45,7 +50,7 @@ router.post('/drugs', async (req, res) => {
     } catch (error) {
         res.status(500).send({ message: error.message })
     }
-})
+});
 
 //Seed Surgery
 router.post('/surgery', async (req, res) => {
@@ -56,7 +61,7 @@ router.post('/surgery', async (req, res) => {
     } catch (error) {
         res.status(500).send({ message: error.message })
     }
-})
+});
 
 //Seed Therapy
 router.post('/therapy', async (req, res) => {
@@ -67,8 +72,9 @@ router.post('/therapy', async (req, res) => {
     } catch (error) {
         res.status(500).send({ message: error.message })
     }
-})
+});
 
+//Interation data
 router.post('/interaction', async (req, res) => {
     try {
         await Interaction.insertMany(interactionData);
@@ -78,39 +84,77 @@ router.post('/interaction', async (req, res) => {
     } catch (error) {
         res.status(500).send({ message: error.message })
     }
-})
+});
 
-// router.post('/users', async (req, res) => {
-//     try {
-//         await User.insertMany(userData);
+//Login Data
+router.post('/auth_data', async (req, res) => {
+    try {
+        await Auth.insertMany(loginData);
 
-//         res.send({ message: 'user data seeded successfully !' })
+        handleSuccess(res, 'Data seeded', 200);
+    } catch (error) {
+        handleError(res, error.message);
+    }
+});
 
-//     } catch (error) {
-//         res.status(500).send({ message: error.message })
-//     }
-// })
+//Patient Data
+router.post('/patient', async (req, res) => {
+    try {
+        await Patient.insertMany(patientData);
+        handleSuccess(res, 'Data seeded', 200);
+    } catch (error) {
+        handleError(res, error.message);
+    }
+});
 
-// router.post('/reports', async (req, res) => {
-//     try {
-//         await Report.insertMany(reportsData);
+//Pharmatech Data
+router.post('/pharmatech', async (req, res) => {
+    try {
+        await Pharmatech.insertMany(pharmatechData);
+        handleSuccess(res, 'Data seeded', 200);
+    } catch (error) {
+        handleError(res, error.message);
+    }
+});
 
-//         res.send({ message: 'report data seeded successfully !' })
+//Pharmacist Data
+router.post('/pharmacist', async (req, res) => {
+    try {
+        await Pharmacist.insertMany(pharmacistData);
+        handleSuccess(res, 'Data seeded', 200);
+    } catch (error) {
+        handleError(res, error.message);
+    }
+});
 
-//     } catch (error) {
-//         res.status(500).send({ message: error.message })
-//     }
-// })
+//Physician Data
+router.post('/physician', async (req, res) => {
+    try {
+        await Physician.insertMany(physicianData);
+        handleSuccess(res, 'Data seeded', 200);
+    } catch (error) {
+        handleError(res, error.message);
+    }
+});
 
-//Insert data to all document
-// router.post('/add_field', async (req, res) => {
-//     try {
-//         await User.updateMany({}, { $set: req.body }, { multi: true });
+//Clinic Data
+router.post('/clinic', async (req, res) => {
+    try {
+        await Clinic.insertMany(clinicData);
+        handleSuccess(res, 'Data seeded', 200);
+    } catch (error) {
+        handleError(res, error.message);
+    }
+});
 
-//         res.send({ message: 'field added' })
-//     } catch (error) {
-//         res.status(500).send({ message: error.message })
-//     }
-// })
+//Report Data
+router.post('/report', async (req, res) => {
+    try {
+        await Report.insertMany(reportData);
+        handleSuccess(res, 'Data seeded', 200);
+    } catch (error) {
+        handleError(res, error.message);
+    }
+});
 
 module.exports.seedRouter = router

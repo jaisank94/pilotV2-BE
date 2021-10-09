@@ -15,22 +15,6 @@ const clinicSchema = new Schema({
         ref: 'User'
     },
     is_active: { type: Boolean, default: true },
-    // patients: [{
-    //     type: Schema.Types.ObjectId,
-    //     ref: 'Patient'
-    // }],
-    // pharmatech: [{
-    //     type: Schema.Types.ObjectId,
-    //     ref: 'PharmaTech'
-    // }],
-    // physician: [{
-    //     type: Schema.Types.ObjectId,
-    //     ref: 'Physician'
-    // }],
-    // pharmacist: [{
-    //     type: Schema.Types.ObjectId,
-    //     ref: 'Pharmacist'
-    // }],
 }, { timestamps: true });
 
 const Clinic = model('Clinic', clinicSchema);
