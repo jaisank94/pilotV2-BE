@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 
-// mongoose.connect('mongodb://127.0.0.1:27017/PilotStudy_staging', {
+// mongoose.connect('mongodb://127.0.0.1:27017/PilotTest', {
 //     useNewUrlParser: true,
 //     useCreateIndex: true,
 //     useFindAndModify: false,
