@@ -1,14 +1,7 @@
 const mongoose = require('mongoose');
+const { mongoUri } = require('../config/environment');
 
-// mongoose.connect('mongodb://127.0.0.1:27017/PilotTest', {
-//     useNewUrlParser: true,
-//     useCreateIndex: true,
-//     useFindAndModify: false,
-//     useUnifiedTopology: true,
-//     autoIndex: true
-// });
-
-mongoose.connect('***REMOVED***', {
+mongoose.connect(mongoUri, {
     useNewUrlParser: true,
     useCreateIndex: true,
     useFindAndModify: false,

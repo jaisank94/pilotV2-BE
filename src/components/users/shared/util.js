@@ -3,7 +3,7 @@ const AWS = require('aws-sdk');
 const { awsKeys } = require('../../../config/environment');
 
 const s3 = new AWS.S3({
-    accessKeyId: awsKeys,
+    accessKeyId: awsKeys.id,
     secretAccessKey: awsKeys.secret_key
 });
 

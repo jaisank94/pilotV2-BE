@@ -6,8 +6,17 @@ const Auth = require('../components/auth/auth.model');
 
 const userAuth = async (req, res, next) => {
     try {
-        const token = req.header('Authorization').replace('Bearer ', '');
-        const decoded = jwt.verify(token, jwtValues.jwtSecretKey);
+        const header = req.header('Authorization') || '';
+        const token = header.startsWith('Bearer ') ? header.slice(7) : '';
+        if (!token)
+            throw { status: 401, message: 'Authentication required' };
+
+        let decoded;
+        try {
+            decoded = jwt.verify(token, jwtValues.jwtSecretKey);
+        } catch (e) {
+            throw { status: 401, message: 'Invalid or expired token' };
+        }
 
         const user = await Auth.findById(decoded._id);
 
